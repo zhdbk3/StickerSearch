@@ -210,7 +210,7 @@ class ImageIndexer:
                         continue
 
                     inputs = processor(images=image, return_tensors="pt").to(self.device)
-                    features = model.get_image_features(**inputs).cpu().numpy()[0]
+                    features = model.get_image_features(**inputs).pooler_output.cpu().numpy()[0]
                     final_data["features"].append(features)
                     final_data["paths"].append(path)
                     final_data["hashes"].append(calculate_hash(path))
